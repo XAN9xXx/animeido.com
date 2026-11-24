@@ -46,3 +46,22 @@ if (logScroll) {
     if ((up && !atTop) || (down && !atBottom)) event.stopPropagation();
   });
 }
+
+
+// The static link remains usable offline or if the release feed is unavailable.
+async function updateWindowsDownload() {
+  const link = document.querySelector('#windows-download');
+  try {
+    const response = await fetch('./version.json', { cache: 'no-cache' });
+    if (!response.ok) return;
+    const { latestVersion, downloadUrl } = await response.json();
+    if (typeof latestVersion !== 'string' || typeof downloadUrl !== 'string') return;
+    const match = /^https:\/\/dl\.animeido\.com\/AniMeido_setup_(\d+\.\d+\.\d+)(?:\+[\w.-]+)?\.exe$/.exec(downloadUrl);
+    if (!match || match[1] !== latestVersion) return;
+    link.href = downloadUrl;
+    link.querySelector('.download-version').textContent = latestVersion;
+  } catch {
+    // Keep the working fallback label and URL together.
+  }
+}
+updateWindowsDownload();
