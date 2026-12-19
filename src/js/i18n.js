@@ -9,7 +9,7 @@ const LANG_STORAGE_KEY = 'animeido-lang';
 const translations = {
   'zh-CN': {
     metaTitle: 'AniMeido - 个人动画行动中心',
-    metaDesc: 'AniMeido - 集放送日历、补番计划、个人档案与本地推荐于一体的 Windows 动画管理应用',
+    metaDesc: 'AniMeido - 在 Windows 和 Android 上查放送日历、安排补番、记录观后感，按需同步追番标记和评分。',
 
     heroDesc: '从放送日历到个人档案，<br />在本地规划、记录并回顾你的动画生活。',
     heroFeedback: '问题反馈：QQ 3223271148',
@@ -41,13 +41,17 @@ const translations = {
 
     pluginsEyebrow: 'EXTENSIONS',
     pluginsTitle: '可选插件',
-    pluginsIntro: '在「设置 → 插件管理」中可以安装本地插件包。追番、档案和截图无需安装插件。',
+    pluginsIntro: '在 Windows 版的「设置 → 插件管理」中可以安装本地插件包。追番、档案和截图无需安装插件。',
     playerPluginTitle: '在线播放器',
-    playerPluginStatus: '3.0.0 暂停提供',
+    playerPluginStatus: '暂停提供',
     playerPluginDesc: '当前没有可用播放源。升级后旧播放器插件会停用，已有观看记录和播放器设置保留。',
 
     logEyebrow: 'UPDATES',
     logTitle: '更新日志',
+    v301Item1: '在「新番导视」里直接关注当季作品。从详情页返回时，接着从刚才的位置浏览。',
+    v301Item2: '在作品详情里找前作、续作和番外，查看主题曲、原声带和制作名单。',
+    v301Item3: '与 Android 0.1.1 配对后，可手动同步追番标记和评分。确认前先预览差异，笔记、图片和计划留在各自设备上。',
+    v301Item4: '在「设置 → 问题与建议」里提交反馈，发送前可预览正文和附件。',
     v300Item1: 'Windows x64 改用一个安装包，不再区分 Full 和 Lite。装好后可在应用内更新。',
     v300Item2: '从 2.x 升级：完全退出旧版，安装并打开新版，再按提示卸载旧版。追番状态、评分、笔记和截图会保留。',
     v300Item3: '首次迁移旧记录时请联网，以便匹配作品。若连接中断，恢复网络后在原窗口点「重试」即可。',
@@ -84,7 +88,7 @@ const translations = {
 
   'en': {
     metaTitle: 'AniMeido - Personal Anime Action Center',
-    metaDesc: 'AniMeido - A Windows anime manager for broadcast schedules, watch plans, personal archives, and local recommendations',
+    metaDesc: 'AniMeido for Windows and Android. Check broadcast schedules, plan what to watch, keep notes, and sync your watch status and ratings when you choose.',
 
     heroDesc: 'From broadcast schedules to your personal archive,<br />plan, record, and revisit your anime life locally.',
     heroFeedback: 'Feedback: QQ 3223271148',
@@ -116,13 +120,17 @@ const translations = {
 
     pluginsEyebrow: 'EXTENSIONS',
     pluginsTitle: 'Optional Plugins',
-    pluginsIntro: 'Install local plugin packages in Settings → Plugin Management. Tracking, archives and screenshots work without plugins.',
+    pluginsIntro: 'On Windows, install local plugin packages in Settings → Plugin Management. Tracking, archives and screenshots work without plugins.',
     playerPluginTitle: 'Online Player',
-    playerPluginStatus: 'Unavailable in 3.0.0',
+    playerPluginStatus: 'Currently unavailable',
     playerPluginDesc: 'There are no working playback sources. Upgrading disables the old player plugin and keeps your watch history and player settings.',
 
     logEyebrow: 'UPDATES',
     logTitle: 'Changelog',
+    v301Item1: 'Follow new shows from the seasonal guide. When you return from a title page, the guide remembers where you left off.',
+    v301Item2: 'Explore prequels, sequels, and side stories on a title page, along with theme songs, soundtracks, and credits.',
+    v301Item3: 'Pair with Android 0.1.1 to sync watch status and ratings manually. Review changes before confirming. Notes, images, and plans stay on each device.',
+    v301Item4: 'Send feedback from Settings. Preview your message and attachments before sending.',
     v300Item1: 'One Windows x64 installer replaces Full and Lite. Future updates are available in the app.',
     v300Item2: 'Upgrading from 2.x? Quit the old app, install and open the new version, then follow the prompt to uninstall the old one. Your tracking status, ratings, notes and screenshots are kept.',
     v300Item3: 'The first time you migrate old records, connect to the internet so AniMeido can match them to the right titles. If the connection drops, reconnect and select Retry in the same window.',
