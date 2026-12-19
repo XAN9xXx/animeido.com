@@ -48,20 +48,24 @@ if (logScroll) {
 }
 
 
-// The static link remains usable offline or if the release feed is unavailable.
-async function updateWindowsDownload() {
-  const link = document.querySelector('#windows-download');
+// Windows has a static fallback. Android stays hidden until its own release is ready.
+async function updateDownload(selector, feed, packagePattern) {
+  const link = document.querySelector(selector);
   try {
-    const response = await fetch('./version.json', { cache: 'no-cache' });
+    const response = await fetch(feed, { cache: 'no-cache' });
     if (!response.ok) return;
     const { latestVersion, downloadUrl } = await response.json();
     if (typeof latestVersion !== 'string' || typeof downloadUrl !== 'string') return;
-    const match = /^https:\/\/dl\.animeido\.com\/AniMeido_setup_(\d+\.\d+\.\d+)(?:\+[\w.-]+)?\.exe$/.exec(downloadUrl);
+    const match = packagePattern.exec(downloadUrl);
     if (!match || match[1] !== latestVersion) return;
     link.href = downloadUrl;
     link.querySelector('.download-version').textContent = latestVersion;
+    link.hidden = false;
   } catch {
-    // Keep the working fallback label and URL together.
+    // An unavailable feed should not affect the other platform.
   }
 }
-updateWindowsDownload();
+updateDownload('#windows-download', './version.json',
+  /^https:\/\/dl\.animeido\.com\/AniMeido_setup_(\d+\.\d+\.\d+)(?:\+[\w.-]+)?\.exe$/);
+updateDownload('#android-download', './android.json',
+  /^https:\/\/dl\.animeido\.com\/AniMeido-(\d+\.\d+\.\d+)-android\.apk$/);

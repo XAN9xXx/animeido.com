@@ -107,6 +107,15 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 
+@media (min-width: 1025px) {
+  .hero-actions:has(#android-download:not([hidden])) {
+    display: grid;
+    width: fit-content;
+    justify-items: stretch;
+  }
+  .hero-actions .btn { justify-content: center; }
+}
+
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   min-height: 54px; padding: 0 24px;
@@ -115,6 +124,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   transition: transform .2s ease;
 }
 
+.btn[hidden] { display: none; }
 .btn-icon-img { width: 20px; height: 20px; }
 .btn-secondary .btn-icon-img { filter: brightness(0) invert(1); opacity: 0.88; }
 
@@ -421,6 +431,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 }
 
 /* ======== Hero Language Note ======== */
+.hero-lang-note:empty { display: none; }
 .hero-lang-note {
   margin-top: 16px !important;
   padding: 10px 14px;
@@ -492,6 +503,11 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 }
 
 /* ======== 窄屏隐藏装饰 ======== */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .page-hero { height: auto; min-height: max(700px, 100vh); }
+  .page-hero .hero-inner { height: auto; min-height: inherit; }
+}
+
 @media (max-width: 1024px) {
   .hero-mascot { display: none; }
   .feature-character-wrap { display: none; }
